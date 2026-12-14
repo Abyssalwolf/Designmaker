@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewell: know the water before you get in</title>
+<meta name="description" content="Tidewell is an app for sea and open-water swimmers. It reads the tide, water temperature, currents, waves, jellyfish sightings and water-quality alerts for your spot, gives you one straight answer, and logs your swims. Launching in the UK first. Join the waitlist.">
+<meta name="theme-color" content="#f3f8fb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 30 16 16 30 2 16Z' fill='none' stroke='%23bb0076' stroke-width='3'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' text-anchor='middle' fill='%23bb0076'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Newsreader:ital,opsz,wght@1,6..72,400..500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.replace('no-js','js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="land" role="banner">
+  <a class="wordmark" href="#top" aria-label="Tidewell, home">
+    <svg class="diamond" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 30 16 16 30 2 16Z"/><text x="16" y="21">T</text></svg>
+    <span>Tidewell</span>
+  </a>
+  <p class="land-note">Launching in the UK first</p>
+  <a class="btn btn-small" href="#waitlist">Join the waitlist</a>
+</header>
+
+<main id="main">
+<!-- ============ HERO: the tide board ============ -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <canvas class="water" aria-hidden="true"></canvas>
+  <div class="gauge" aria-hidden="true"></div>
+
+  <div class="hero-copy">
+    <div class="headline-wrap">
+      <h1 id="hero-title" class="headline"><span class="hl-line">Is it a good</span> <span class="hl-line">day to swim?</span></h1>
+      <p class="headline under" aria-hidden="true"><span class="hl-line">Is it a good</span> <span class="hl-line">day to swim?</span></p>
+    </div>
+    <p class="lede">Tidewell reads the tide, the water temperature, currents, waves, jellyfish sightings and water-quality alerts for your spot, then gives you one straight answer. Afterwards, it logs the swim.</p>
+    <a class="btn" href="#waitlist">Join the waitlist</a>
+  </div>
+
+  <aside class="slip" aria-labelledby="slip-title">
+    <div class="slip-head">
+      <h2 id="slip-title" class="slip-place"><em>Example beach</em></h2>
+      <p class="slip-flag">Illustrative data, not a forecast</p>
+    </div>
+    <p class="slip-time"><span data-out="time">08:40</span><span class="slip-day" data-out="day">today</span></p>
+    <p class="verdict" data-state="good">
+      <svg class="vglyph" viewBox="0 0 24 24" aria-hidden="true"><circle class="g-good" cx="12" cy="12" r="8"/><path class="g-care" d="M12 3 22 20H2Z"/><path class="g-miss" d="M5 5 19 19M19 5 5 19"/></svg>
+      <span data-out="verdict">Good window</span>
+    </p>
+    <p class="why" data-out="why">Falling tide, weak current, small waves, no water-quality alerts.</p>
+    <dl class="readings">
+      <div><dt>Tide</dt><dd data-out="tide">4.9 m, falling</dd></div>
+      <div><dt>Current</dt><dd data-out="current">Weak, setting west</dd></div>
+      <div><dt>Water</dt><dd data-out="temp">10.9 °C</dd></div>
+      <div><dt>Waves</dt><dd data-out="waves">0.3 m</dd></div>
+      <div><dt>Jellyfish</dt><dd data-out="jelly">1 moon jelly reported yesterday</dd></div>
+      <div><dt>Water quality</dt><dd data-out="quality">No alerts</dd></div>
+      <div><dt>Light</dt><dd data-out="light">Daylight until 15:54</dd></div>
+    </dl>
+  </aside>
+
+  <div class="tideline">
+    <label class="tideline-label" for="tide-time">Drag the tide <span>or use the arrow keys to move through the day</span></label>
+    <div class="tideline-track">
+      <svg class="curve" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+        <rect class="night" x="0" y="0" width="334" height="120"/>
+        <rect class="night" x="662" y="0" width="338" height="120"/>
+        <path class="curve-fill" d=""/>
+        <path class="curve-line" d=""/>
+      </svg>
+      <div class="marks" aria-hidden="true"></div>
+      <div class="hours" aria-hidden="true"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span></div>
+      <div class="cursor" aria-hidden="true"><span class="cursor-knob"></span></div>
+      <input id="tide-time" class="scrub" type="range" min="0" max="1435" step="5" value="520" aria-valuetext="08:40, Good window">
+    </div>
+  </div>
+</section>
+
+<!-- ============ KEY: what it reads ============ -->
+<section class="key" aria-labelledby="key-title">
+  <div class="key-intro">
+    <h2 id="key-title">Six readings. One answer.</h2>
+    <p>You already check the tide times, a surf forecast, the sewage map and the group chat. Tidewell reads the same things for the spot and time you pick, and says plainly whether it’s a good window, one to swim with care, or one to miss, with the reasons.</p>
+    <p class="placeholder">[Data sources to be confirmed: tide, sea-temperature, wave and water-quality providers]</p>
+  </div>
+  <table class="legend">
+    <caption class="sr">Chart key: what Tidewell reads</caption>
+    <tbody>
+      <tr>
+        <th scope="row"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="sym-m" d="M20 4 36 20 20 36 4 20Z"/><text x="20" y="25">A</text></svg><span>Tide</span></th>
+        <td>Height and direction for the hour you swim: whether the water’s coming in or going out, how far you’ll wade at low water, when the next high is.</td>
+      </tr>
+      <tr>
+        <th scope="row"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M17 6a3 3 0 0 1 6 0v18a7 7 0 1 1-6 0Z"/><circle class="sym-fill" cx="20" cy="30" r="3.5"/><path d="M20 28V14"/></svg><span>Water temperature</span></th>
+        <td>The sea, not the air. Shown in °C beside the cold you’ve swum in before, from your own log.</td>
+      </tr>
+      <tr>
+        <th scope="row"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 28 32 12"/><path d="M24 11l8 1-4 7"/><path d="M10 25.5l-3-6M15 22.5l-3-6"/></svg><span>Currents</span></th>
+        <td>Which way the tidal stream is setting and how hard, so you know which direction is the easy swim back.</td>
+      </tr>
+      <tr>
+        <th scope="row"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 16c4-4 8-4 12 0s8 4 12 0 6-3 8-2"/><path d="M4 25c4-4 8-4 12 0s8 4 12 0 6-3 8-2"/></svg><span>Waves</span></th>
+        <td>Wave height and the wind behind it, hour by hour, so a calm morning that turns choppy at two doesn’t surprise you.</td>
+      </tr>
+      <tr>
+        <th scope="row"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 20a12 11 0 0 1 24 0Z"/><path d="M12 20c0 5-2 8-1 13M17 20c0 6 1 9 0 14M23 20c0 6-1 9 0 14M28 20c0 5 2 8 1 13"/></svg><span>Jellyfish</span></th>
+        <td>Recent sightings near your spot, including the ones other swimmers report from the water.</td>
+      </tr>
+      <tr>
+        <th scope="row"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5c6 9 10 14 10 20a10 10 0 0 1-20 0c0-6 4-11 10-20Z"/><path d="M15 26h10"/></svg><span>Water quality</span></th>
+        <td>Bathing-water classifications and storm-overflow alerts, flagged before you walk down the beach rather than after.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ LOG ============ -->
+<section class="log" aria-labelledby="log-title">
+  <div class="log-intro">
+    <h2 id="log-title">Then it writes the swim down.</h2>
+    <p>Log a swim in two taps and Tidewell fills in the conditions you swam in. Over a winter it becomes a record of how cold, how long and how often, and of the spots that are good to you.</p>
+  </div>
+  <div class="logbook">
+    <p class="logbook-flag">Example entries, for illustration</p>
+    <table>
+      <caption class="sr">Example swim log</caption>
+      <thead>
+        <tr><th scope="col">Date</th><th scope="col">Spot</th><th scope="col" class="num">Water</th><th scope="col" class="num">In for</th><th scope="col">Tide</th><th scope="col" class="wide">Note</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Sun 7 Dec</td><td><em>Example beach</em></td><td class="num">11.2 °C</td><td class="num">14 min</td><td>Rising</td><td class="wide">Flat. Swam to the second groyne and back.</td></tr>
+        <tr><td>Wed 3 Dec</td><td><em>Example cove</em></td><td class="num">11.6 °C</td><td class="num">11 min</td><td>High</td><td class="wide">Choppy on the way out, easy back.</td></tr>
+        <tr><td>Sat 29 Nov</td><td><em>Example beach</em></td><td class="num">11.9 °C</td><td class="num">17 min</td><td>Falling</td><td class="wide">Dawn swim, four of us.</td></tr>
+        <tr><td>Tue 25 Nov</td><td><em>Example lake</em></td><td class="num">8.4 °C</td><td class="num">6 min</td><td>&mdash;</td><td class="wide">Fresh water, much colder. Short one.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ SAFETY STANCE ============ -->
+<section class="stance" aria-labelledby="stance-title">
+  <h2 id="stance-title">A guide, not a lifeguard.</h2>
+  <p>Tidewell tells you what the water is doing. It can’t see you. Swim with someone, tell someone where you’ve gone, and know your way out before you go in. If you get into trouble, float on your back to get your breath. In an emergency, call 999 and ask for the Coastguard.</p>
+</section>
+
+<!-- ============ WAITLIST ============ -->
+<section class="waitlist land" id="waitlist" aria-labelledby="wl-title">
+  <div class="wl-copy">
+    <h2 id="wl-title">Join the waitlist.</h2>
+    <p>We’re starting with UK waters. Tell us where you swim and we’ll let you know when Tidewell covers it.</p>
+    <p class="placeholder">[Launch date TBC]</p>
+    <p class="placeholder">[Founder note or a real swimmer’s quote, with permission]</p>
+  </div>
+  <form class="wl-form" novalidate>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-err" placeholder="you@example.com">
+      <p class="err" id="email-err" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="spot">Where do you usually swim? <span class="opt">Optional</span></label>
+      <input id="spot" name="spot" type="text" autocomplete="off" placeholder="Beach, cove, lake or river">
+    </div>
+    <div class="field">
+      <label for="region">Region <span class="opt">Optional</span></label>
+      <select id="region" name="region">
+        <option value="">Choose a region</option>
+        <option>South West England</option>
+        <option>South East England</option>
+        <option>East of England</option>
+        <option>North East England</option>
+        <option>North West England</option>
+        <option>Wales</option>
+        <option>Scotland</option>
+        <option>Northern Ireland</option>
+        <option>Inland: lakes, lidos and rivers</option>
+      </select>
+    </div>
+    <button class="btn btn-big" type="submit"><span class="btn-label">Join the waitlist</span></button>
+    <p class="fine">We’ll only email you about Tidewell’s launch. <span class="placeholder">[Privacy policy link]</span> <span class="placeholder">[Demo: no waitlist service connected; nothing is sent or stored]</span></p>
+    <div class="done" hidden tabindex="-1">
+      <p class="done-title">You’re on the list.</p>
+      <p class="done-body">We’ll write when Tidewell reaches <span data-out="done-where">your water</span>. Until then: swim with someone.</p>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="foot-mark"><svg class="diamond" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 30 16 16 30 2 16Z"/><text x="16" y="21">T</text></svg> Tidewell</p>
+  <p>The tide at the top of this page opens at your local time: <span data-out="now">now</span>. Its data is illustrative.</p>
+  <p class="foot-datum"><em>Chart datum</em>: the level the tide rarely falls below. Every height on this page is measured from it.</p>
+  <p class="placeholder">[Company name and registered address] · [Contact email] · [Privacy policy]</p>
+</footer>
+
+<script src="js/tide.js" defer></script>
+</body>
+</html>

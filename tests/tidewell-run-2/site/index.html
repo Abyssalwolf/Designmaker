@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewell: read the water before you get in</title>
+<meta name="description" content="Tidewell is an app for sea and open-water swimmers: tide, water temperature, streams, waves, jellyfish and water-quality alerts for your spot, hour by hour, plus a log of your swims. Launching in the UK first. Join the waitlist.">
+<meta name="theme-color" content="#f1f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 30 16 16 30 2 16Z' fill='%23f1f8fa' stroke='%2314283c' stroke-width='2.5'/%3E%3Cpath d='M5.5 19.5Q10.5 16.5 16 19.5T26.5 19.5L16 30Z' fill='%2323588a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Literata:ital,opsz,wght@1,7..72,400..600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="wordmark" href="#top" aria-label="Tidewell, back to top">
+    <svg class="wordmark__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 30 16 16 30 2 16Z" class="mk-frame"/><path d="M5.5 19.5Q10.5 16.5 16 19.5T26.5 19.5L16 30Z" class="mk-water"/></svg>
+    <span>Tidewell</span>
+  </a>
+  <nav aria-label="Page">
+    <a href="#reads">What it reads</a>
+    <a href="#log">Swim log</a>
+    <a class="top__cta" href="#waitlist">Join the waitlist</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO: the chart that knows the hour ============ -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__stage">
+    <canvas class="hero__chart" aria-hidden="true"></canvas>
+    <div class="hero__copy">
+      <h1 id="hero-title">Read the water before you get&nbsp;in.</h1>
+      <p class="lede">Tidewell puts everything that decides a sea swim on one chart for your spot, hour by hour: tide, water temperature, streams, waves, jellyfish sightings and water-quality alerts. Then it logs the swim.</p>
+      <p class="hero__cta">
+        <a class="btn" href="#waitlist">Join the waitlist</a>
+        <span class="hero__note">UK coasts first. Not launched yet.</span>
+      </p>
+    </div>
+    <p class="hero__legend">Illustrative chart of a fictional cove. Not for navigation. Heights in metres above chart datum.</p>
+  </div>
+
+  <div class="rail" role="group" aria-labelledby="rail-label">
+    <div class="rail__head">
+      <label id="rail-label" for="tide-time">Drag the tide through an illustrative day</label>
+      <button class="rail__play" type="button" aria-pressed="false" data-play>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4 2.5v11l9-5.5z"/><path class="i-pause" d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>
+        <span>Run the day</span>
+      </button>
+    </div>
+    <div class="rail__track">
+      <input id="tide-time" type="range" min="0" max="1435" step="5" value="460" aria-valuetext="07:40, flooding, 3.9 metres">
+      <svg class="rail__curve" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg>
+    </div>
+    <ol class="rail__ticks" aria-hidden="true">
+      <li style="--at:0">00:00</li><li style="--at:.2569" class="hw">HW <i>06:10</i></li><li style="--at:.5160" class="lw">LW <i>12:23</i></li><li style="--at:.7743" class="hw">HW <i>18:35</i></li><li style="--at:1">24:00</li>
+    </ol>
+  </div>
+
+  <aside class="panel" aria-labelledby="panel-title">
+    <header class="panel__head">
+      <svg class="diamond" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 18.5 10 10 18.5 1.5 10Z"/><text x="10" y="13.6">A</text></svg>
+      <div>
+        <h2 id="panel-title"><i>Example Cove</i></h2>
+        <p class="panel__tag">Fictional spot. Illustrative data, not a forecast.</p>
+      </div>
+    </header>
+    <p class="panel__time"><i class="clock" data-out="clock">07:40</i> <span data-out="state">Flooding, 1 h 30 min before high water</span></p>
+    <dl class="readings">
+      <div><dt>Tide</dt><dd><i data-out="height">3.9</i>&#8202;m <small data-out="trend">rising</small></dd></div>
+      <div><dt>Water</dt><dd><i data-out="temp">9.9</i>&#8202;°C <small data-out="tempnote">at the buoy</small></dd></div>
+      <div><dt>Stream on the route</dt><dd><i data-out="rate">1.1</i>&#8202;kn <small data-out="dir">into the cove</small></dd></div>
+      <div><dt>Waves</dt><dd><i data-out="waves">0.3</i>&#8202;m <small data-out="period">7 s apart</small></dd></div>
+      <div class="hz" data-hz="jelly"><dt>Jellyfish</dt><dd><span data-out="jelly">1 report: moon jellyfish near the buoy, 07:10</span></dd></div>
+      <div class="hz" data-hz="wq"><dt>Water quality</dt><dd><span data-out="wq">Pollution-risk notice after rain, until 14:00</span></dd></div>
+    </dl>
+  </aside>
+</section>
+
+<!-- ============ THE KEY: what's on the chart ============ -->
+<section class="key" id="reads" aria-labelledby="key-title">
+  <div class="key__intro">
+    <h2 id="key-title">The tide is only one of six things.</h2>
+    <p>A good swim at the wrong hour can be a bad one. Tidewell reads all six for one spot at one time, and puts them on the same chart, so you're not stitching a tide app, a surf forecast, a pollution map and a group chat together on the steps.</p>
+    <p class="placeholder">[Data partners and sources for each reading: to confirm before launch]</p>
+  </div>
+  <dl class="key__list">
+    <div class="key__row">
+      <dt><svg class="sym" viewBox="0 0 48 32" aria-hidden="true"><path d="M2 22C10 22 12 6 20 6s10 20 18 20 6-8 8-10"/><path class="sym-thin" d="M2 29h44"/></svg><span>Tide</span></dt>
+      <dd>Heights and times for your spot, and what they mean on the ground: when the steps cover, when the sand runs out, how far you'll walk to the water.<span class="key__live">On the chart at <i data-live="clock">07:40</i>: <i data-live="height">4.0 m</i>, <span data-live="trend">falling</span></span></dd>
+    </div>
+    <div class="key__row">
+      <dt><svg class="sym" viewBox="0 0 48 32" aria-hidden="true"><path d="M24 4v18"/><circle cx="24" cy="25" r="4"/><path class="sym-thin" d="M28 8h5M28 13h3M28 18h5"/></svg><span>Water temperature</span></dt>
+      <dd>Sea temperature at the spot, hour by hour, so you can plan how long to stay in before you're cold, not after.<span class="key__live">On the chart at <i data-live="clock">07:40</i>: <i data-live="temp">9.8 °C</i>, <span data-live="tempnote">at the buoy</span></span></dd>
+    </div>
+    <div class="key__row">
+      <dt><svg class="sym" viewBox="0 0 48 32" aria-hidden="true"><path d="M4 16h36"/><path d="M33 9l8 7-8 7"/><path class="sym-thin" d="M8 16l-4-6M13 16l-4-6M18 16l-4-6"/></svg><span>Streams and currents</span></dt>
+      <dd>Which way the water is moving along your route, how fast, and when it goes slack. Flood arrows are feathered, ebb arrows plain, as on a chart.<span class="key__live">On the chart at <i data-live="clock">07:40</i>: <i data-live="rate">0.9 kn</i>, <span data-live="dir">out of the cove</span></span></dd>
+    </div>
+    <div class="key__row">
+      <dt><svg class="sym" viewBox="0 0 48 32" aria-hidden="true"><path d="M2 20c5 0 5-8 10-8s5 8 10 8 5-8 10-8 5 8 10 8 4-4 4-4"/><path class="sym-thin" d="M2 27c5 0 5-3 10-3s5 3 10 3 5-3 10-3 5 3 10 3"/></svg><span>Waves and swell</span></dt>
+      <dd>Height and period, so you know whether getting in and, more to the point, getting out will be easy.<span class="key__live">On the chart at <i data-live="clock">07:40</i>: <i data-live="waves">0.3 m</i>, <span data-live="period">7 s apart</span></span></dd>
+    </div>
+    <div class="key__row key__row--hz">
+      <dt><svg class="sym" viewBox="0 0 48 32" aria-hidden="true"><path d="M14 16a10 10 0 0 1 20 0z"/><path class="sym-thin" d="M17 16c0 5-2 7-2 11M22 16c0 5 1 8 0 12M27 16c0 5-1 8 0 12M31 16c0 5 2 7 2 11"/></svg><span>Jellyfish</span></dt>
+      <dd>Sightings pinned where and when they were seen, so a report from this morning isn't mixed up with one from last week. <span class="placeholder">[Source of sightings: to confirm]</span><span class="key__live">On the chart at <i data-live="clock">07:40</i>: <span data-live="jelly">1 report: moon jellyfish near the buoy, 07:10</span></span></dd>
+    </div>
+    <div class="key__row key__row--hz">
+      <dt><svg class="sym" viewBox="0 0 48 32" aria-hidden="true"><rect x="12" y="3" width="24" height="18" rx="1"/><path d="M24 21v9"/><path class="sym-thin" d="M24 8v6M24 16.5v1"/></svg><span>Water quality</span></dt>
+      <dd>Bathing-water results and pollution-risk alerts, including sewage-overflow warnings where they're published. Magenta is kept for these and for jellyfish, so a hazard always looks like one.<span class="key__live">On the chart at <i data-live="clock">07:40</i>: <span data-live="wq">Pollution-risk notice after overnight rain, until 14:00</span></span></dd>
+    </div>
+  </dl>
+</section>
+
+<!-- ============ THE WINDOW: your limit against the day ============ -->
+<section class="window" id="window" aria-labelledby="window-title">
+  <div class="window__head">
+    <h2 id="window-title">Pick your limit. See the hours that fit it.</h2>
+    <div class="window__control">
+      <label for="limit">Most stream you're happy to swim in</label>
+      <div class="window__slider">
+        <input id="limit" type="range" min="0.2" max="1.3" step="0.1" value="0.5">
+        <output for="limit" data-out="limit"><i>0.5</i>&#8202;kn</output>
+      </div>
+    </div>
+  </div>
+  <figure class="window__fig">
+    <ul class="window__key" aria-hidden="true">
+      <li><span class="k-band"></span>Inside your limit</li>
+      <li><span class="k-tide"></span>Tide height, metres</li>
+      <li><span class="k-rate"></span>Stream on the route, knots</li>
+      <li><span class="k-dark"></span>Dark</li>
+    </ul>
+    <div class="window__scroll" tabindex="0" role="region" aria-label="Tide and stream chart, scrolls sideways on small screens">
+    <svg class="window__svg" viewBox="0 0 1200 360" role="img" aria-labelledby="window-desc">
+      <title id="window-desc">Illustrative tide curve for Example Cove across one day, with the hours when the stream along the swim route stays inside your chosen limit shaded.</title>
+    </svg>
+    </div>
+    <figcaption>
+      <p class="window__result" aria-live="polite" data-out="windows">With a 0.5&#8202;kn limit, the stream along the route stays inside it around each high and low water.</p>
+      <p class="window__note">Illustrative day at a fictional spot. Shaded hours are inside your limit for stream only; they are not a verdict that it is safe to swim.</p>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ============ THE LOG ============ -->
+<section class="log" id="log" aria-labelledby="log-title">
+  <div class="log__head">
+    <h2 id="log-title">Every swim, logged against the water it happened&nbsp;in.</h2>
+    <p>Tidewell records each swim with the conditions at the time: the temperature, the tide, the stream, the waves. A season later you can see what cold you can actually do, and which hours of the tide your favourite spot is at its best.</p>
+  </div>
+
+  <figure class="season">
+    <figcaption><span>A season of swims: height is time in the water, colour is water temperature</span> <span class="season__legend" aria-hidden="true">5&#8202;°C <b></b> 17&#8202;°C</span> <span class="tag">Example entries</span></figcaption>
+    <div class="season__strip" data-season role="list" aria-label="Example swims through the year"></div>
+    <div class="season__scale" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+    <p class="season__readout" aria-live="polite" data-out="swim">Point at a swim to read it.</p>
+  </figure>
+
+  <div class="ledger-wrap">
+    <table class="ledger">
+      <caption>Example log entries <span class="tag">Illustrative, fictional places</span></caption>
+      <thead>
+        <tr><th scope="col">Date</th><th scope="col">Where</th><th scope="col" class="num">Water</th><th scope="col" class="num">In for</th><th scope="col" class="num">Distance</th><th scope="col">Tide</th><th scope="col">Note</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Sat 5 Apr</td><td><i>Example Cove</i></td><td class="num">9.6&#8202;°C</td><td class="num">18 min</td><td class="num">0.6 km</td><td>HW+1, near slack</td><td>Glassy. Hands cold by the buoy.</td></tr>
+        <tr><td>Wed 9 Apr</td><td><i>Example Cove</i></td><td class="num">9.8&#8202;°C</td><td class="num">22 min</td><td class="num">0.8 km</td><td>LW+1</td><td>Long walk over the sand to get in.</td></tr>
+        <tr><td>Sun 13 Apr</td><td><i>Example Harbour Steps</i></td><td class="num">10.1&#8202;°C</td><td class="num">14 min</td><td class="num">0.4 km</td><td>HW−1</td><td>Swell on the wall. Out early.</td></tr>
+        <tr><td>Thu 17 Apr</td><td><i>Example Cove</i></td><td class="num">10.0&#8202;°C</td><td class="num">15 min</td><td class="num">0.5 km</td><td>Mid-flood, 1.1&#8202;kn</td><td>Stream stronger than I like. Stayed close in.</td></tr>
+        <tr><td>Sat 19 Apr</td><td><i>Example Lake</i></td><td class="num">11.9&#8202;°C</td><td class="num">35 min</td><td class="num">1.4 km</td><td>No tide</td><td>Flat, and warm by comparison.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ YOUR CALL ============ -->
+<section class="call" aria-labelledby="call-title">
+  <h2 id="call-title">Tidewell reads the water. Whether you get in is still your&nbsp;call.</h2>
+  <div class="call__body">
+    <p>Conditions change faster than any app can say. Tidewell shows what's known about a spot at an hour; it can't see a rip that formed since, how cold you are today, or the swimmer who's in trouble.</p>
+    <p>Read the beach's own signs, swim with someone, take a tow float, know your way out before you go in, and get out early when in doubt. Tidewell is not a lifeguard and doesn't replace one.</p>
+  </div>
+</section>
+
+<!-- ============ WAITLIST ============ -->
+<section class="waitlist" id="waitlist" aria-labelledby="wl-title">
+  <div class="waitlist__notice">
+    <p class="waitlist__no">Notice to swimmers <i>No.&nbsp;1</i></p>
+    <h2 id="wl-title">Join the waitlist.</h2>
+    <p>We're starting with UK coasts. Tell us where you swim and we'll write once, when Tidewell covers it.</p>
+    <p class="placeholder">[Launch date and first regions: to confirm]</p>
+  </div>
+  <form class="form" novalidate data-form>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-msg" spellcheck="false">
+      <p class="field__msg" id="email-msg" data-msg></p>
+    </div>
+    <div class="field">
+      <label for="spot">Where you swim <span class="opt">(optional)</span></label>
+      <input id="spot" name="spot" type="text" autocomplete="off" aria-describedby="spot-help">
+      <p class="field__help" id="spot-help">A beach, cove, lake or harbour. It helps us decide where to start.</p>
+    </div>
+    <button class="btn btn--wide" type="submit" data-submit><span>Join the waitlist</span></button>
+    <p class="form__small">One email at launch, nothing else. <a href="#privacy">[Privacy policy: link needed]</a></p>
+    <p class="form__small placeholder">[Form endpoint needed: this demo form sends nothing]</p>
+    <div class="form__done" role="status" tabindex="-1" hidden data-done>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 30 16 16 30 2 16Z" class="mk-frame"/><path d="M5.5 15.5Q10.5 12.5 16 15.5T26.5 15.5L16 30 5.5 19.5Z" class="mk-water"/></svg>
+      <p><strong>You're on the list.</strong> We'll write once, when Tidewell launches near <span data-out="where">you</span>.</p>
+    </div>
+  </form>
+</section>
+
+</main>
+
+<footer class="foot" id="privacy">
+  <div class="foot__scale" aria-hidden="true"></div>
+  <div class="foot__block">
+    <p class="foot__name">Tidewell</p>
+    <p class="foot__chart"><i>Example Cove</i> is fictional. Every reading on this page is illustrative and not a forecast. Not for navigation. Heights in metres above chart datum; times local.</p>
+    <ul class="foot__meta">
+      <li class="placeholder">[Company name and registered address: needed]</li>
+      <li class="placeholder">[Privacy policy: link needed]</li>
+      <li class="placeholder">[Contact email: needed]</li>
+    </ul>
+  </div>
+</footer>
+
+<script src="js/model.js" defer></script>
+<script src="js/chart.js" defer></script>
+<script src="js/sections.js" defer></script>
+</body>
+</html>

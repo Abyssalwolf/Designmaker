@@ -1,0 +1,17 @@
+# Local tooling and editor settings
+.claude/
+.vscode/
+.idea/
+
+# Build output: attach designmaker.skill to a GitHub Release instead
+dist/
+*.skill
+
+# Python
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
