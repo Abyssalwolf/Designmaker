@@ -52,8 +52,10 @@ RULES = [
      'Backdrop blur. Is the translucency meaningful (a real overlay), or decoration?'),
     ('outline-removed', 'high', re.compile(r'outline\s*:\s*(none|0)\b|\boutline-none\b'),
      'Focus outline removed. Make sure a designed :focus-visible style replaces it.'),
-    ('colored-border-left', 'medium', re.compile(r'border-left\s*:\s*([2-9]|\d{2,})px\s+solid(?!\s+transparent)|border-l-(4|8)\b|box-shadow\s*:\s*inset\s+([2-9]|\d{2,})px\s+0(px)?\s+0'),
-     'Thick colored left bar (border-left or inset box-shadow): the callout/card cliché.'),
+    ('colored-border-left', 'medium', re.compile(r'border-(left|top)\s*:\s*([3-9]|\d{2,})px\s+solid(?!\s+transparent)|border-[lt]-(4|8)\b|box-shadow\s*:\s*inset\s+([2-9]|\d{2,})px\s+0(px)?\s+0'),
+     'Thick colored accent bar (border-left/top or inset box-shadow): the callout/card cliché.'),
+    ('tiny-text', 'medium', re.compile(r'font-size\s*:\s*(?:[0-9](?:\.\d+)?|1[01](?:\.\d+)?)px\b|font-size\s*=\s*["\'](?:[0-9](?:\.\d+)?|1[01](?:\.\d+)?)(?:px)?["\']'),
+     'Font size below 12px (including SVG labels). Keep readable UI/chart labels >= 12px.'),
     ('eyebrow-label', 'high', re.compile(r'uppercase[^\n]{0,80}tracking-(wide|wider|widest)|tracking-(wide|wider|widest)[^\n]{0,80}uppercase|text-transform\s*:\s*uppercase[^}]{0,120}letter-spacing|letter-spacing[^}]{0,120}text-transform\s*:\s*uppercase'),
      'All-caps tracked label (likely an eyebrow/kicker above a heading). Let the heading speak.'),
     ('pill-badge', 'low', re.compile(r'rounded-full[^\n"\']{0,60}(px-3|px-4)[^\n"\']{0,60}(text-xs|text-sm)'),
@@ -70,13 +72,31 @@ def is_purple(rgb):
     return C > 0.08 and 270 <= H <= 320
 
 
+def is_warm_cream(rgb):
+    L, C, H = srgb_to_oklch(*rgb)
+    return 0.93 <= L <= 0.985 and 0.008 <= C <= 0.038 and 70 <= H <= 105
+
+
+def is_terracotta(rgb):
+    L, C, H = srgb_to_oklch(*rgb)
+    return 0.48 <= L <= 0.72 and 0.09 <= C <= 0.19 and 25 <= H <= 58
+
+
 def scan_text(path, text):
     findings = []
     lines = text.splitlines()
     font_re = re.compile(r'(font-family\s*:[^;\n]*|fontFamily[^\n]*|family=[^&"\'\s]*|font-\[[^\]]*\])', re.I)
     counts = {}
+    is_markup = path.endswith(('.html', '.htm', '.md', '.mdx', '.vue', '.svelte', '.astro', '.jsx', '.tsx'))
+    phrase_re = re.compile(r'\b(?:' + '|'.join(re.escape(p) for p in PHRASES) + r')', re.I)
+    cream_lines = []
+    terra_lines = []
+    has_motion = False
+    has_reduced_motion = 'prefers-reduced-motion' in text.lower()
     for n, line in enumerate(lines, 1):
         low = line.lower()
+        if re.search(r'@keyframes\b|animation\s*:|transition\s*:', low):
+            has_motion = True
         for rid, sev, rx, msg in RULES:
             if rx.search(line):
                 counts[rid] = counts.get(rid, 0) + 1
@@ -93,31 +113,38 @@ def scan_text(path, text):
                                      f'Overused font "{f}". Choose a face from the subject\'s world (fine if it truly is the brand font).',
                                      line.strip()[:120]))
                     break
-        # purple gradients
+        # purple gradients & OKLCH cream+terracotta detection
+        line_rgbs = []
+        for h in HEX_RE.findall(line):
+            try:
+                line_rgbs.append(parse_color(h))
+            except ValueError:
+                pass
         if 'gradient' in low:
-            cols = []
-            for h in HEX_RE.findall(line):
-                try:
-                    cols.append(parse_color(h))
-                except ValueError:
-                    pass
-            if any(is_purple(c) for c in cols) or re.search(r'from-(purple|violet|indigo|fuchsia)-', line):
+            if any(is_purple(c) for c in line_rgbs) or re.search(r'from-(purple|violet|indigo|fuchsia)-', line):
                 findings.append(('purple-gradient', 'high', n,
                                  'Purple/violet gradient, the best-known AI tell.', line.strip()[:120]))
-        # cream + terracotta "tasteful AI"
-        if re.search(r'#f4f1ea|#f5f0e8|#faf7f2|#d97757|#cc785c', low):
-            findings.append(('tasteful-cream', 'medium', n,
-                             'Cream/terracotta palette value (the "Tasteful Cream" AI look).', line.strip()[:120]))
+        if any(is_warm_cream(c) for c in line_rgbs):
+            cream_lines.append((n, line.strip()[:120]))
+        if any(is_terracotta(c) for c in line_rgbs):
+            terra_lines.append((n, line.strip()[:120]))
         # emoji in markup/strings (likely used as icons)
         if EMOJI_RE.search(line):
             findings.append(('emoji-icon', 'high', n, 'Emoji in UI source (emoji as icons?). Use a real icon set.',
                              line.strip()[:120]))
-        # phrasebook copy
-        for p in PHRASES:
-            if p in low:
-                findings.append(('ai-phrasebook', 'medium', n, f'AI phrasebook copy: "{p}". Write something only this product could say.',
+        # phrasebook copy (markup/prose only; skip pure .js/.ts/.css to avoid matching code identifiers like unlock())
+        if is_markup and not line.strip().startswith(('//', '/*', '*', 'const ', 'let ', 'var ', 'function ')):
+            pm = phrase_re.search(line)
+            if pm:
+                findings.append(('ai-phrasebook', 'medium', n, f'AI phrasebook copy: "{pm.group(0).lower()}". Write something only this product could say.',
                                  line.strip()[:120]))
-                break
+    if cream_lines and terra_lines:
+        n, snippet = cream_lines[0]
+        findings.append(('tasteful-cream', 'medium', n,
+                         'Warm cream + terracotta OKLCH pairing (the "Tasteful Cream" AI look).', snippet))
+    if path.endswith(('.css', '.scss', '.html', '.htm')) and has_motion and not has_reduced_motion:
+        findings.append(('missing-reduced-motion', 'high', 1,
+                         'Animations/transitions declared without a @media (prefers-reduced-motion: reduce) fallback.', path))
     # CSS triangles (zero-size box drawn with borders) aren't accent bars
     def is_triangle(n):
         ctx = ' '.join(lines[max(0, n - 4):n + 3]).lower()

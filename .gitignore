@@ -1,3 +1,9 @@
+# Benchmarks and third-party skill comparison outputs
+benchmarks/
+.impeccable/
+.taste-skill/
+.huashu-design/
+
 # Local tooling and editor settings
 .claude/
 .vscode/

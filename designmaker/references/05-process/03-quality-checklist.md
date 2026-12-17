@@ -10,7 +10,7 @@
 - [ ] Screen reader: landmarks, heading order without skips, alt text, labels on icon buttons and inputs
 - [ ] `prefers-reduced-motion` honored with an intentional alternative
 - [ ] Color never the only signal; CVD simulation OK
-- [ ] Hit targets ≥ 24px (≥ 44px touch); inputs ≥ 16px on mobile
+- [ ] Hit targets ≥ 24px (≥ 44px touch); inputs ≥ 16px on mobile; all readable labels (including SVG/chart annotations) ≥ 12px
 - [ ] No flashing > 3/s; sound opt-in with persistent mute
 
 **Responsive**
@@ -24,8 +24,15 @@
 - [ ] WebGL: compressed assets, render-on-demand, pause off-screen, fallback
 - [ ] 60 fps for signature motion on a real phone
 
+**Runtime verification (`scripts/shoot.py --audit`)**
+- [ ] Zero JS console errors, uncaught exceptions, broken images, or failed local requests
+- [ ] Zero horizontal overflow at `390px`, `768px`, and `1440px`
+- [ ] Zero `<24px` interactive targets (≥ 44px mobile touch comfort), zero `<12px` computed labels (including SVG), zero leaked `[hidden]` elements, zero nested cards
+
 **States**
-- [ ] Hover, focus, active, disabled, loading, empty, error, success
+- [ ] Hover, focus, active, disabled-with-reason, loading (delayed skeleton / honest progress per Nielsen 0.1s/1s/10s), first-run empty, zero-results empty, partial, overflow/long-string, error (preserving all user input), offline/stale, success
+- [ ] In `Operate` mode: modal focus traps + `Escape` + focus restore; roving `tabindex` in composite widgets; Undo toast for reversible destructive actions; on-blur validation with instant error clearing
+- [ ] `[hidden] { display: none !important; }` set so `display: flex`/`grid` never leaves toggled forms/panels visible
 - [ ] Content visible if JS fails
 
 ## Gate 2: Distinct (not generic)

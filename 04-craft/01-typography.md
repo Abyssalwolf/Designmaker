@@ -1,42 +1,53 @@
 # Typography
 
+> **Quick-Reference Decision Card (Anatomical Type Selection)**
+> 1. **Diagnose workload before naming fonts (Beier):** Small UI/daylight metadata needs wide apertures (`c, e, s, a`), open counters, generous x-height, and clear `Il1`/`0O`; long reading needs optical sizing and balanced proportions; telemetry needs slashed `0` + `tabular-nums`.
+> 2. **Pick form model × flesh (Kupferschmid) & occasion (Spiekermann):** Choose Dynamic/Humanist, Rational/Transitional, or Geometric from historical/subject provenance — never from a fixed favorite-font list. Write a 1-sentence anatomical rationale per face.
+> 3. **Hierarchy by extremes:** ≥ 3× display-to-body jump; strong weight contrast (`300/400` vs `700/800`); body ≥ 16px (`45–75ch`); **all readable labels including SVG ≥ 12px**.
+> 4. **Micro-details:** Negative display tracking (`-0.02` to `-0.04em`), `text-wrap: balance` on headings, real quotes/ellipses, self-hosted `.woff2` + `size-adjust`/`ascent-override`.
+
 > Type is the voice of a design. AI design whispers in Inter at weight 500. Great design picks a voice and uses it with conviction.
 
-## 1. Choosing typefaces
+## 1. Choosing typefaces (anatomy and function before names)
 
-### Derive from the world
-Like color, type should come from the subject:
-- **Process**: Floema's Zimula has rounded ink traps echoing CNC routing.
-- **Artifacts**: prescription labels → a utilitarian grotesk; racing livery → wide, italic, condensed; botanical field guides → an old-style serif with small caps; arcade cabinets → a pixel or chunky display face.
-- **Era**: a 1970s Swiss timetable → Helvetica/Univers lineage; Art Nouveau → organic display; 90s rave flyers → distorted, wide, chrome.
-- **Voice**: is the brand a whisper, a lecture, a chant, a joke, a shout?
+Never pick a typeface by grabbing a "cool" name from a list—any short list of recommended fonts quickly becomes the next AI slop pool. Choose by **workload, anatomy, historical lineage, and occasion**, *then* name a real face that satisfies every criterion.
 
-### Avoid the default pool
-The canonical list of overused fonts is in `01-ai-design-problem/02-slop-catalog.md` (Typography): Inter, Roboto and the system fonts, plus a "creative" second tier such as Space Grotesk, Geist and Plus Jakarta Sans. None is bad; all are *unconsidered*.
+### Step A · Diagnose the functional workload (Sofie Beier & Google Fonts Knowledge)
+In *Reading Letters: Designing for Legibility*, **Sofie Beier** shows that legibility is governed by concrete letter anatomy, not vague "readability":
 
-### Starter pairings by world
-Use this table to see the *kind* of reasoning that links a world to a typeface, not as a menu. **If your subject's world has a row here, treat that row as part of the slop zone**: it's the pairing every agent with this skill would reach for. Start from a neighboring world's logic, a foundry, or the world's own artifacts instead. Nearly all are free (Google Fonts unless marked Fontshare).
+- **Dense UI, small labels (`12–15px`), mobile or glanceable instruments:** Require **wide apertures** (openings in `c, e, s, a` stay open so letters never clog at small sizes), **open counters**, and a **generous x-height**.
+- **Long-form reading (`Read` mode, articles, docs):** Moderate x-height (an oversized x-height shrinks ascenders/descenders on `h, d, p, b`, making adjacent words look too uniform in continuous reading), moderate stroke contrast, sturdy serifs or warm humanist sans, and optical sizing (`opsz`) if available.
+- **Data, tables, coordinates, finance, code:** Require true `tabular-nums`, distinct **`Il1` and `0O` disambiguation** (a serifed or barred `I`, hooked `l`, flagged `1`, slashed/dotted `0`), and crisp figures at small sizes.
+- **Monumental display (`≥ 48px`, `Persuade` / `Experience`):** Can carry high stroke contrast, condensed or extended proportions, razor hairlines, or expressive terminals—**never** drag a display-contrast cut down to `14px` body copy.
 
-| World | Display | Text / data | Why it fits |
-|---|---|---|---|
-| Craft, food, handmade | Bricolage Grotesque (wide/heavy cuts) | Newsreader | quirky, inky, human |
-| Developer tools (avoiding Terminal Noir) | Schibsted Grotesk | Schibsted Grotesk; Martian Mono for code only | crisp and confident; mono earns its place on code |
-| Editorial, culture, books | Gloock or Young Serif | Literata | bookish warmth without the AI cream-serif cliché |
-| Finance, institutions | Libre Caslon Display | IBM Plex Sans, tabular figures | old-money authority; numbers that align |
-| Health, government, accessibility-first | Atkinson Hyperlegible Next (bold) | Atkinson Hyperlegible Next | designed for low vision; trust through clarity |
-| Kids, play, learning | Tilt Warp | Atkinson Hyperlegible Next | chunky joy, maximum legibility for young readers |
-| Lab, science, instruments | IBM Plex Sans Condensed | IBM Plex Sans + IBM Plex Mono for readings | engineered, documented, measurement-honest |
-| Luxury, fashion | Bodoni Moda (high contrast, large sizes only) | Instrument Sans | Didone drama against a quiet grotesk |
-| Maritime, charts, outdoor conditions | Archivo (condensed widths, heavy) | Archivo regular; Newsreader italic for place names | chart lettering: condensed sans for data, italic serif for names of water |
-| Music, nightlife, culture | Unbounded or Syne (extended) | Darker Grotesque | wide, loud, poster energy |
-| Nature, botanical, field guides | Gambetta (Fontshare) or EB Garamond with real small caps | Familjen Grotesk | specimen-label elegance with a plain modern text face |
-| Retro computing, games | Silkscreen or VT323 (small doses) | Chivo | pixel nostalgia, readable body |
-| Sport, speed, motorsport | Big Shoulders Display or Anton | Archivo; Chivo Mono for timing | condensed velocity; timing-screen numerals |
-| Transit, civic, wayfinding | Overpass (Highway Gothic lineage) | Public Sans; IBM Plex Mono for times | signage DNA; tabular times |
+### Step B · Pick the Form Model & Flesh (Indra Kupferschmid's Font Matrix)
+Instead of memorizing historical labels, **Indra Kupferschmid** classifies every typeface by two structural layers—pick the combination whose *anatomy* fits the application's voice:
 
-### Where better faces live
-- **Free/libre, distinctive**: Velvetyne (VTF), Collletttivo, Fontshare (Indian Type Foundry: Clash Display, Satoshi, General Sans, Cabinet Grotesk, Zodiak, Erode, Gambetta, Supreme; popular enough now to be semi-defaults, so use them with intent), Google Fonts' less-used gems (Instrument Serif, Bricolage Grotesque, Familjen Grotesk, Young Serif, Gloock, Darker Grotesque, Syne, Unbounded, Big Shoulders, Bodoni Moda, Newsreader, Literata, Fragment Mono, Martian Mono, Hanken Grotesk, Schibsted Grotesk, Funnel Display, Rethink Sans, Tilt Warp, Rubik Mono One, Instrument Sans).
-- **Commercial foundries** (licensed; often available as trials for mockups): Pangram Pangram (Neue Montreal, PP Editorial New, PP Mori, PP Formula), Klim (Söhne, Tiempos, Untitled Sans), Grilli Type (GT America, GT Sectra, GT Alpina, GT Flexa), Dinamo (ABC Diatype, Favorit, Whyte, Oracle), Commercial Type (Graphik, Canela, Lyon), Displaay (Reckless), Colophon (Apercu), Sharp Type, OH no Type, Production Type, Typotheque, Monotype/Linotype classics.
+| Layer 1 · Skeleton (Form Model) | Structural root | Native voice & best fit |
+|---|---|---|
+| **Dynamic (Humanist)** | Broad-nib pen (*translation* contrast), slanted axis, varied proportions, open apertures | Warm, human, editorial, civic, natural history, approachable tools, long reading |
+| **Rational (Transitional / Modern)** | Pointed pen (*expansion* contrast), vertical stress, disciplined regularity | Authoritative, archival, institutional, scientific, journalistic, luxury/fashion |
+| **Geometric** | Compass & ruler (monolinear or low contrast), circular `o`, strict symmetry | Architectural, engineered, industrial, minimalist, playful/child-friendly (with round terminals) |
+
+Cross the skeleton with **Layer 2 · Flesh** (the visible surface):
+- **Serif / Sans / Slab:** Bracketed serifs anchor long reading and heritage; slabs feel utilitarian, field-manual or journalistic; crisp sans feels infrastructural or contemporary.
+- **Width:** Condensed = urgency, timetables, instrument panels, newspaper headlines, tight columns; Extended = cinema, motorsport, music, luxury, poster presence.
+- **Terminals & quirk:** Sheared/neutral terminals stay quiet; rounded terminals feel friendly/tactile; exaggerated **ink traps or quirky grotesque cuts** scream indie/craft/experimental—*wrong* when the product needs quiet institutional or technical authority.
+
+### Step C · Match occasion & provenance (Erik Spiekermann & Bringhurst)
+- **Occasion (*Stop Stealing Sheep*):** Choosing a typeface is like dressing for an occasion. A quirky craft grotesk on a medical triage tool or a fragile high-fashion Didone on a rugged hardware spec sheet fails regardless of how "distinctive" the font is.
+- **Provenance (*Elements of Typographic Style*):** Trace the subject's physical artifacts to their lettering tradition (e.g., railway/highway wayfinding → humanist civic sans; European technical instrument → DIN/engineered grotesk; 19th-century monograph → transitional/Scotch serif; press proof → sturdy slab or condensed gothic; timing display → tabular condensed + mono).
+
+### Step D · Select outside the attractor pool (and justify by anatomy)
+1. **Exclude the overused pool** (`01-ai-design-problem/02-slop-catalog.md`: Inter, Roboto, Arial, system fonts, Space Grotesk, Geist, Plus Jakarta Sans, Poppins, Fraunces, etc.) **and** exclude any face used in recent iterations of the project.
+2. **Search the full open and commercial foundry universe**—Google Fonts' full catalog (1,500+ families, not a fixed 15-font shortlist), Fontshare (Indian Type Foundry), Velvetyne (VTF), Collletttivo, The League of Moveable Type, and commercial foundries (Pangram Pangram, Klim, Grilli Type, Dinamo, Commercial Type, Displaay, Colophon, Sharp Type, OH no Type, Typotheque) when licensed.
+3. **Write a one-sentence anatomical justification** in `DESIGN.md`: *"Selected [Face] because its [Form Model + Flesh + functional traits: apertures / x-height / `Il1` / `tabular-nums`] fits [workload + provenance]."* If you can only justify it with *"unique and modern"*, reject it.
+
+### Worked reasoning examples (process, NOT a menu)
+- *High-glare civic transit timetable:* Small sizes + numbers + hurried scanning → **Dynamic/Humanist sans** with wide apertures, clear `Il1` disambiguation, and `tabular-nums` (highway/rail signage lineage).
+- *Archival natural-history monograph:* Extended reading + Latin binomials + authority → **Rational/Transitional serif** with crisp true italics, balanced x-height, and a quiet neutral sans for UI labels.
+- *High-density trading / telemetry tool:* 8-hour dwell + aligned numeric columns + tight columns → **Low-contrast neo-grotesk or DIN-lineage sans** with `tabular-nums` and distinct `0/O` (no decorative display quirks).
+- *Loud music festival poster site:* Short dwell + poster scale (`10vw+`) + energy → **Extended Geometric or Condensed Gothic display** with extreme scale contrast against plain readable body text.
 
 ### Pairing principles
 - **One family can be enough.** A superfamily with widths/weights (e.g. a variable grotesk from condensed to extended) gives contrast without a second voice.
